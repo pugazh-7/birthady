@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>✨ Happy Birthday Shoba Mam ✨ | Celebrating You</title>
+  <!-- canvas-confetti library for spectacular bursts -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', 'Segoe UI', 'Baloo 2', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #ff758c 0%, #ff7eb3 30%, #f5a3b8 70%, #ffdde1 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      color: #2d1b2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* main card container for sections */
+    .card-container {
+      width: 100%;
+      max-width: 700px;
+      margin: 20px;
+      perspective: 1200px;
+    }
+
+    .section {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 64px 48px 64px 48px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+      padding: 2.5rem 2rem;
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), opacity 0.3s;
+      animation: fadeSlideUp 0.7s ease-out;
+      border: 1px solid rgba(255,245,220,0.8);
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(40px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* hide sections by default */
+    .section {
+      display: none;
+    }
+
+    #home {
+      display: block;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      text-align: center;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff9e6, #ffe0b5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0.8rem 0;
+      color: #fff4e0;
+      text-shadow: 2px 2px 0 #c94f6c;
+    }
+
+    .greeting-text {
+      font-size: 1.3rem;
+      background: rgba(0,0,0,0.2);
+      border-radius: 60px;
+      padding: 10px 20px;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+    }
+
+    button {
+      background: #ffefcf;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      border-radius: 60px;
+      color: #b83b5e;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      margin-top: 20px;
+      font-family: inherit;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      transform: scale(1.05) translateY(-3px);
+      background: #fff2df;
+      box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.3);
+      color: #9e2d4e;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* typing area */
+    #typing {
+      font-size: 1.35rem;
+      line-height: 1.7;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 25px 25px;
+      border-radius: 48px;
+      font-weight: 500;
+      color: #fffdf7;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      white-space: pre-line;
+      border-left: 5px solid #ffd966;
+      min-height: 320px;
+      backdrop-filter: blur(5px);
+      margin: 20px 0;
+      font-family: 'Segoe UI', 'Baloo 2', cursive;
+    }
+
+    /* floating hearts & balloons */
+    .float-item {
+      position: fixed;
+      pointer-events: none;
+      bottom: -30px;
+      z-index: 999;
+      animation: floatUp 6s linear forwards;
+      font-size: 28px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(15deg);
+        opacity: 0;
+      }
+    }
+
+    .balloon {
+      position: fixed;
+      bottom: -80px;
+      pointer-events: none;
+      z-index: 998;
+      animation: balloonRise 8s ease-in forwards;
+      font-size: 44px;
+      filter: drop-shadow(2px 6px 6px rgba(0,0,0,0.2));
+    }
+
+    @keyframes balloonRise {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-150vh) translateX(20px) rotate(8deg);
+        opacity: 0;
+      }
+    }
+
+    /* music controller mini */
+    .music-note {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      color: #ffeaaf;
+      font-weight: bold;
+      z-index: 2000;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid rgba(255,215,140,0.8);
+      font-family: monospace;
+    }
+    .music-note:hover {
+      background: #b34363;
+      color: white;
+      transform: scale(1.02);
+    }
+
+    /* final page spark */
+    .candle {
+      font-size: 3rem;
+      animation: flicker 1s infinite alternate;
+      display: inline-block;
+    }
+
+    @keyframes flicker {
+      0% { text-shadow: 0 0 2px orange; opacity: 0.9; transform: scale(1);}
+      100% { text-shadow: 0 0 20px #ffb347; opacity: 1; transform: scale(1.08);}
+    }
+
+    footer {
+      font-size: 0.7rem;
+      margin-top: 20px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 550px) {
+      h1 { font-size: 1.8rem; }
+      .section { padding: 1.6rem; }
+      #typing { font-size: 1.1rem; padding: 18px; }
+      button { padding: 10px 22px; font-size: 1rem; }
+    }
+
+    /* cute heart cursor effect */
+    .glow-text {
+      animation: gentleGlow 2s infinite;
+    }
+    @keyframes gentleGlow {
+      0% { text-shadow: 0 0 2px white; }
+      100% { text-shadow: 0 0 15px #fff0b5; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card-container">
+  <!-- HOME SECTION (starting) -->
+  <div id="home" class="section">
+    <div style="text-align: center;">
+      <div class="candle">🎂✨</div>
+      <h1>🎉 Happy Birthday Shoba Mam 🎉</h1>
+      <p style="font-size: 1.3rem; margin: 15px 0 10px; background: rgba(0,0,0,0.2); display: inline-block; padding: 8px 24px; border-radius: 40px;">
+        🌸 The Most Wonderful Mentor 🌸
+      </p>
+      <br><br>
+      <button id="startBtn">💖 Click for Magic Surprise 💖</button>
+      <footer>❤️ Made with love for you ❤️</footer>
+    </div>
+  </div>
+
+  <!-- MESSAGE + TYPING SECTION -->
+  <div id="message" class="section">
+    <h1>💌 Heartfelt Wishes Just for You 💌</h1>
+    <div id="typing"></div>
+    <div style="text-align: center;">
+      <button id="finalBtn">🎁 Final Grand Surprise 🎁</button>
+    </div>
+  </div>
+
+  <!-- FINAL CELEBRATION SECTION -->
+  <div id="final" class="section">
+    <div style="text-align: center;">
+      <h1>🌟 You Are Absolutely Precious, Mam 🌟</h1>
+      <div class="candle">🎂🕯️🎈</div>
+      <h2>💖 Shoba Mam 💖</h2>
+      <p style="font-size: 1.4rem; margin: 20px 0; background: rgba(0,0,0,0.2); border-radius: 60px; padding: 12px;">
+        ✨ Thank you for every guidance, warmth & smile ✨
+      </p>
+      <p style="font-size: 1.2rem;">🎵 May your year be filled with joy, success, and endless laughter 🎵</p>
+      <br>
+      <h2>🥳 HAPPY BIRTHDAY 🥳</h2>
+      <button id="replayConfettiBtn" style="margin-top: 20px; background:#ffdb8e;">🎉 Celebrate Again 🎉</button>
+    </div>
+  </div>
+</div>
+
+<div class="music-note" id="musicTriggerBtn">
+  🎵 Play Birthday Melody 🎵
+</div>
+
+<script>
+  // ---------- DECLARATIONS ----------
+  let audioCtx = null;
+  let melodyPlaying = false;
+  let heartInterval = null;
+  let balloonInterval = null;
+
+  // Beautiful Birthday message with Tamil & English mix (original essence)
+  const fullMessage = `Happy Birthday Shoba Mam 🎂💖
+
+Ungal sirippu eppovum ipdiye irukanum 😊
+Ungaloda care, support enga life la romba mukkiyam...
+
+Innum neraya santhosham, success unga kitta varanum ✨
+Neenga eppovum happy ah irukanum...
+
+Each day you make learning magical, and your kindness 
+is a blessing to everyone around. May all your dreams 
+bloom like flowers in spring! 🌼🌺
+
+Once again Happy Birthday Shoba Mam 🎉❤️
+
+With love & respect, always 💫`;
+
+  let typingIndex = 0;
+  let typingInProgress = false;
+
+  // Get DOM elements
+  const homeDiv = document.getElementById('home');
+  const messageDiv = document.getElementById('message');
+  const finalDiv = document.getElementById('final');
+  const typingElement = document.getElementById('typing');
+  const startButton = document.getElementById('startBtn');
+  const finalButton = document.getElementById('finalBtn');
+  const replayBtn = document.getElementById('replayConfettiBtn');
+  const musicTrigger = document.getElementById('musicTriggerBtn');
+
+  // ------ helper: stop all floating items gracefully (keep performance)
+  function stopFloatingEffects() {
+    if (heartInterval) clearInterval(heartInterval);
+    if (balloonInterval) clearInterval(balloonInterval);
+    heartInterval = null;
+    balloonInterval = null;
+  }
+
+  // create floating hearts
+  function startHearts() {
+    if (heartInterval) clearInterval(heartInterval);
+    heartInterval = setInterval(() => {
+      const heartDiv = document.createElement('div');
+      heartDiv.classList.add('float-item');
+      const heartsList = ['❤️', '💖', '💗', '💓', '💕', '💞', '🌸', '✨'];
+      heartDiv.innerHTML = heartsList[Math.floor(Math.random() * heartsList.length)];
+      const size = Math.floor(Math.random() * 28) + 20; // 20px - 48px
+      heartDiv.style.fontSize = size + 'px';
+      heartDiv.style.left = Math.random() * 100 + '%';
+      heartDiv.style.animationDuration = Math.random() * 4 + 4 + 's'; // 4-8s
+      heartDiv.style.opacity = Math.random() * 0.7 + 0.3;
+      document.body.appendChild(heartDiv);
+      setTimeout(() => { if(heartDiv && heartDiv.remove) heartDiv.remove(); }, 6000);
+    }, 400);
+  }
+
+  // Balloons surprise (more festive)
+  function startBalloons() {
+    if (balloonInterval) clearInterval(balloonInterval);
+    balloonInterval = setInterval(() => {
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      const balloonIcons = ['🎈', '🎈', '🎈', '🎀', '🎉', '🎊'];
+      balloon.innerHTML = balloonIcons[Math.floor(Math.random() * balloonIcons.length)];
+      balloon.style.fontSize = (Math.random() * 30 + 38) + 'px';
+      balloon.style.left = Math.random() * 95 + '%';
+      balloon.style.animationDuration = Math.random() * 5 + 6 + 's';
+      balloon.style.opacity = 0.85;
+      document.body.appendChild(balloon);
+      setTimeout(() => { if(balloon && balloon.remove) balloon.remove(); }, 8000);
+    }, 900);
+  }
+
+  // ---------- WEB AUDIO: HAPPY BIRTHDAY MELODY (no external mp3 needed) ----------
+  async function initAudioContext() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      await audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  // play a single note with oscillator, gain envelope
+  function playNote(frequency, duration, startTime, volume = 0.35) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.type = 'sine';  // sweet tone
+    osc.frequency.value = frequency;
+    gain.gain.setValueAtTime(volume, now + startTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + startTime + duration);
+    osc.start(now + startTime);
+    osc.stop(now + startTime + duration);
+  }
+
+  // happy birthday melody notes (frequencies in Hz)
+  function playHappyBirthdayMelody() {
+    if (!audioCtx) {
+      // try to initialize on the fly
+      initAudioContext().then(() => {
+        if(audioCtx) scheduleMelody();
+      }).catch(e => console.warn("audio not allowed", e));
+    } else if (audioCtx.state === 'suspended') {
+      audioCtx.resume().then(() => scheduleMelody()).catch(e=>console.warn);
+    } else {
+      scheduleMelody();
+    }
+  }
+
+  function scheduleMelody() {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    // notes: C4, C4, D4, C4, F4, E4  (happy birthday to you)
+    // C4=261.63, D4=293.66, F4=349.23, E4=329.63, G4=392.00, A4=440, Bb4=466.16
+    const notes = [
+      { freq: 261.63, dur: 0.4 }, // C
+      { freq: 261.63, dur: 0.4 }, // C
+      { freq: 293.66, dur: 0.5 }, // D
+      { freq: 261.63, dur: 0.5 }, // C
+      { freq: 349.23, dur: 0.5 }, // F
+      { freq: 329.63, dur: 0.8 }, // E
+      // second line
+      { freq: 261.63, dur: 0.4 }, // C
+      { freq: 261.63, dur: 0.4 }, // C
+      { freq: 293.66, dur: 0.5 }, // D
+      { freq: 261.63, dur: 0.5 }, // C
+      { freq: 392.00, dur: 0.5 }, // G
+      { freq: 349.23, dur: 0.8 }, // F
+      // third line (happy birthday dear Shoba Mam)
+      { freq: 261.63, dur: 0.4 }, // C
+      { freq: 261.63, dur: 0.4 }, // C
+      { freq: 523.25, dur: 0.5 }, // C5 high
+      { freq: 440.00, dur: 0.5 }, // A
+      { freq: 349.23, dur: 0.5 }, // F
+      { freq: 329.63, dur: 0.5 }, // E
+      { freq: 293.66, dur: 0.8 }, // D
+      // final line
+      { freq: 466.16, dur: 0.4 }, // Bb4
+      { freq: 466.16, dur: 0.4 }, // Bb4
+      { freq: 440.00, dur: 0.5 }, // A
+      { freq: 349.23, dur: 0.5 }, // F
+      { freq: 392.00, dur: 0.6 }, // G
+      { freq: 349.23, dur: 1.0 }  // F (end)
+    ];
+    
+    let timeOffset = 0.1; // slight delay after resume
+    for (let i = 0; i < notes.length; i++) {
+      const note = notes[i];
+      playNote(note.freq, note.dur, timeOffset, 0.38);
+      timeOffset += note.dur + 0.03; // small gap
+    }
+  }
+
+  // replay melody manually by user request
+  async function replayMelody() {
+    if (!audioCtx) {
+      await initAudioContext();
+    }
+    if (audioCtx && audioCtx.state !== 'running') {
+      await audioCtx.resume();
+    }
+    playHappyBirthdayMelody();
+  }
+
+  // ---------- TYPING EFFECT (reset and start) ----------
+  function startTyping() {
+    if (typingInProgress) return;
+    typingElement.innerHTML = '';
+    typingIndex = 0;
+    typingInProgress = true;
+    function typeChar() {
+      if (typingIndex < fullMessage.length) {
+        typingElement.innerHTML += fullMessage.charAt(typingIndex);
+        typingIndex++;
+        setTimeout(typeChar, 45);
+      } else {
+        typingInProgress = false;
+      }
+    }
+    typeChar();
+  }
+
+  // ---------- Confetti on Final Page + special boom ----------
+  function blastConfetti() {
+    canvasConfetti({ particleCount: 150, spread: 100, origin: { y: 0.6 }, startVelocity: 20, colors: ['#ff4d6d', '#ffb347', '#ffe66d'] });
+    canvasConfetti({ particleCount: 80, spread: 130, origin: { y: 0.3, x: 0.2 }, startVelocity: 25 });
+    canvasConfetti({ particleCount: 80, spread: 130, origin: { y: 0.4, x: 0.8 }, startVelocity: 25 });
+    setTimeout(() => {
+      canvasConfetti({ particleCount: 300, spread: 70, origin: { y: 0.5 }, startVelocity: 18, decay: 0.9 });
+    }, 200);
+    setTimeout(() => {
+      canvasConfetti({ particleCount: 400, spread: 110, origin: { y: 0.7, x: 0.5 }, startVelocity: 30 });
+    }, 500);
+  }
+
+  // final celebration trigger
+  function showFinalCelebration() {
+    messageDiv.style.display = 'none';
+    finalDiv.style.display = 'block';
+    blastConfetti();
+    // Play joyful melody again on final
+    if (audioCtx && audioCtx.state === 'running') {
+      playHappyBirthdayMelody();
+    } else {
+      initAudioContext().then(() => {
+        if(audioCtx) {
+          audioCtx.resume();
+          playHappyBirthdayMelody();
+        }
+      }).catch(()=>{});
+    }
+    // also add extra balloons for final
+    startBalloons();  // ensure balloons keep going
+    // optional special glow
+  }
+
+  // ---------- MAIN SURPRISE (The grand start) ----------
+  async function startSurprise() {
+    // stop any existing intervals to avoid duplicates
+    stopFloatingEffects();
+    // hide home, show message
+    homeDiv.style.display = 'none';
+    messageDiv.style.display = 'block';
+    
+    // begin typing effect
+    startTyping();
+    
+    // start visual effects: hearts & balloons
+    startHearts();
+    startBalloons();
+    
+    // initialize & play birthday melody - first time user interaction
+    try {
+      await initAudioContext();
+      if (audioCtx && audioCtx.state !== 'running') {
+        await audioCtx.resume();
+      }
+      playHappyBirthdayMelody();
+    } catch(e) {
+      console.log("audio auto failed but manual music button works");
+    }
+    
+    // Also ensure music trigger works later
+  }
+
+  // ----- manual music replay from bottom button -----
+  musicTrigger.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    try {
+      if (!audioCtx) await initAudioContext();
+      if (audioCtx && audioCtx.state !== 'running') await audioCtx.resume();
+      playHappyBirthdayMelody();
+      // visual feedback
+      musicTrigger.style.transform = 'scale(1.1)';
+      setTimeout(() => { musicTrigger.style.transform = ''; }, 200);
+    } catch(err) {
+      console.warn("could not play melody");
+    }
+  });
+  
+  // button events
+  startButton.addEventListener('click', startSurprise);
+  finalButton.addEventListener('click', showFinalCelebration);
+  
+  // replay confetti button on final page (just for fun)
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      blastConfetti();
+      if (audioCtx && audioCtx.state === 'running') playHappyBirthdayMelody();
+      else {
+        initAudioContext().then(() => {
+          if(audioCtx) audioCtx.resume().then(()=>playHappyBirthdayMelody());
+        });
+      }
+    });
+  }
+  
+  // optional: if the user goes from final to anywhere? no needed but nice to avoid glitches.
+  // also preload fancy background
+  // stop all animations when ? well, never stop celebration.
+  // Keep all hearts and balloons active after sections.
+  
+  // Additional effect: special attention – adding floating stars while message displayed (persistent)
+  // Already using heart and balloon intervals that run forever, but we ensure to stop previous ones on start.
+  // Clean on global reload maybe, but not needed.
+  
+  // Ensure that when final page is shown, typing stops but that's fine. We keep intervals active.
+  // Also we register to prevent double intervals from double start (but startSurprise calls stopFloatingEffects first)
+  // final page also uses startBalloons() but eventual duplicate, but since we cleared earlier it's safe again.
+  // Also ensure when final displayed, no duplicate balloon interval because stopFloatingEffects stop both but then startBalloons only after final? current final calls startBalloons after hearts already running startBalloons inside startSurprise, but if final calls again it creates second balloon interval, that may cause double balloons. So adjust: in showFinalCelebration, we don't need to startBalloons again; we only call blastConfetti and replay melody. But if already balloons from earlier they keep floating, that's awesome. So I remove startBalloons from showFinalCelebration to avoid overlapping. Instead just confetti and melody.
+  // Updated showFinalCelebration - remove startBalloons, only keep melody & confetti.
+  
+  // override showFinalCelebration safe version:
+  const originalFinal = showFinalCelebration;
+  window.showFinalCelebration = originalFinal;
+  // replace with clean version:
+  window.showFinalCelebration = function() {
+    messageDiv.style.display = 'none';
+    finalDiv.style.display = 'block';
+    blastConfetti();
+    if (audioCtx && (audioCtx.state === 'running')) {
+      playHappyBirthdayMelody();
+    } else {
+      initAudioContext().then(() => {
+        if(audioCtx) audioCtx.resume().then(()=>playHappyBirthdayMelody());
+      }).catch(()=>{});
+    }
+  };
+  // reassign final button
+  if(finalButton) {
+    finalButton.onclick = () => {
+      messageDiv.style.display = 'none';
+      finalDiv.style.display = 'block';
+      blastConfetti();
+      if (audioCtx && audioCtx.state === 'running') playHappyBirthdayMelody();
+      else {
+        initAudioContext().then(() => {
+          if(audioCtx) audioCtx.resume().then(()=>playHappyBirthdayMelody());
+        }).catch(()=>{});
+      }
+    };
+  }
+  // reassign restart confetti button for final page
+  if(replayBtn) {
+    replayBtn.onclick = () => {
+      blastConfetti();
+      if (audioCtx && audioCtx.state === 'running') playHappyBirthdayMelody();
+      else {
+        initAudioContext().then(() => {
+          if(audioCtx) audioCtx.resume().then(()=>playHappyBirthdayMelody());
+        });
+      }
+    };
+  }
+  
+  // ensure music trigger also reuses context
+  // additional fix - manual init if needed
+  console.log("✨ Happy Birthday Shoba Mam! Amazing celebration ready ✨");
+</script>
+</body>
+</html>
